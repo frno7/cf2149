@@ -185,23 +185,6 @@ enum cf2149_select_mode {
 struct cf2149_module;
 
 struct cf2149_port {
-	void (*reset_l)(struct cf2149_module *module,
-		struct cf2149_cycle cycle, bool reset_l);
-	void (*select_l)(struct cf2149_module *module,
-		struct cf2149_cycle cycle, enum cf2149_select_mode mode);
-	void (*bdc)(struct cf2149_module *module,
-		struct cf2149_cycle cycle, struct cf2149_bdc bdc);
-	void (*a98)(struct cf2149_module *module,
-		struct cf2149_cycle cycle, struct cf2149_a98 a98);
-
-	uint8_t (*rd_da)(struct cf2149_module *module,
-		struct cf2149_cycle cycle);
-	void (*wr_da)(struct cf2149_module *module,
-		struct cf2149_cycle cycle, uint8_t da);
-	size_t (*rd_ac)(struct cf2149_module *module,
-		struct cf2149_cycle cycle,
-		struct cf2149_ac *buffer, size_t count);
-
 	struct cf2149_port_state {
 		bool reset_l;
 		enum cf2149_select_mode select_l;
@@ -246,6 +229,21 @@ struct cf2149_module {
 		bool warned_once;
 	} debug;
 };
+
+void cf2149_reset_l(struct cf2149_module *module, struct cf2149_cycle cycle,
+	bool reset_l);
+void cf2149_select_l(struct cf2149_module *module, struct cf2149_cycle cycle,
+	enum cf2149_select_mode mode);
+void cf2149_bdc(struct cf2149_module *module, struct cf2149_cycle cycle,
+	struct cf2149_bdc bdc);
+void cf2149_a98(struct cf2149_module *module, struct cf2149_cycle cycle,
+	struct cf2149_a98 a98);
+
+uint8_t cf2149_rd_da(struct cf2149_module *module, struct cf2149_cycle cycle);
+void cf2149_wr_da(struct cf2149_module *module, struct cf2149_cycle cycle,
+	uint8_t da);
+size_t cf2149_rd_ac(struct cf2149_module *module, struct cf2149_cycle cycle,
+	struct cf2149_ac *buffer, size_t count);
 
 struct cf2149_module cf2149_init(void);
 

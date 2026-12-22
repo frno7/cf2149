@@ -123,8 +123,8 @@ static uint8_t cf2149_level_ext(uint8_t lvl)
 	return (lvl << 4) | (lvl ? 0xf : 0);
 }
 
-static size_t cf2149_rd_ac(struct cf2149_module *module,
-	struct cf2149_cycle cycle, struct cf2149_ac *buffer, size_t count)
+size_t cf2149_rd_ac(struct cf2149_module *module, struct cf2149_cycle cycle,
+	struct cf2149_ac *buffer, size_t count)
 {
 	if (!module->port.state.reset_l)
 		return 0;
@@ -162,8 +162,7 @@ static size_t cf2149_rd_ac(struct cf2149_module *module,
 	return i;
 }
 
-static uint8_t cf2149_rd_da(struct cf2149_module *module,
-	struct cf2149_cycle cycle)
+uint8_t cf2149_rd_da(struct cf2149_module *module, struct cf2149_cycle cycle)
 {
 	if (!module->port.state.reset_l || module->port.state.a98.u8 != 1)
 		return 0x00;
@@ -177,8 +176,8 @@ static uint8_t cf2149_rd_da(struct cf2149_module *module,
 	}
 }
 
-static void cf2149_wr_da(struct cf2149_module *module,
-	struct cf2149_cycle cycle, uint8_t da)
+void cf2149_wr_da(struct cf2149_module *module, struct cf2149_cycle cycle,
+	uint8_t da)
 {
 	MODULE_BUG_ON(module, module->cycle.c < cycle.c);
 
@@ -205,28 +204,28 @@ static void cf2149_wr_da(struct cf2149_module *module,
 	}
 }
 
-static void cf2149_select_l(struct cf2149_module *module,
-	struct cf2149_cycle cycle, enum cf2149_select_mode select_l)
+void cf2149_select_l(struct cf2149_module *module, struct cf2149_cycle cycle,
+	enum cf2149_select_mode select_l)
 {
 	MODULE_BUG_ON(module, module->cycle.c < cycle.c);
 
 	module->port.state.select_l = select_l;
 }
 
-static void cf2149_bdc(struct cf2149_module *module,
-	struct cf2149_cycle cycle, struct cf2149_bdc bdc)
+void cf2149_bdc(struct cf2149_module *module, struct cf2149_cycle cycle,
+	struct cf2149_bdc bdc)
 {
 	module->port.state.bdc = bdc;
 }
 
-static void cf2149_a98(struct cf2149_module *module,
-	struct cf2149_cycle cycle, struct cf2149_a98 a98)
+void cf2149_a98(struct cf2149_module *module, struct cf2149_cycle cycle,
+	struct cf2149_a98 a98)
 {
 	module->port.state.a98 = a98;
 }
 
-static void cf2149_reset_l(struct cf2149_module *module,
-	struct cf2149_cycle cycle, bool reset_l)
+void cf2149_reset_l(struct cf2149_module *module, struct cf2149_cycle cycle,
+	bool reset_l)
 {
 	if (!reset_l)
 		module->state = (struct cf2149_state) { };
@@ -240,15 +239,6 @@ struct cf2149_module cf2149_init(void)
 {
 	struct cf2149_module module = {
 		.port = {
-			.reset_l  = cf2149_reset_l,
-			.select_l = cf2149_select_l,
-			.bdc      = cf2149_bdc,
-			.a98      = cf2149_a98,
-
-			.rd_da    = cf2149_rd_da,
-			.wr_da    = cf2149_wr_da,
-			.rd_ac    = cf2149_rd_ac,
-
 			.state = {
 				/* RESET_L has a pull-up resistance. */
 				.reset_l = 1,

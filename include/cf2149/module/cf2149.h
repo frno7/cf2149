@@ -75,15 +75,19 @@ struct cf2149_envelope_hi {
 
 struct cf2149_envelope_shape {
 	union {
-		CF2149_BITFIELD(uint8_t : 4,
-		CF2149_BITFIELD(uint8_t cont : 1,
-		CF2149_BITFIELD(uint8_t att : 1,
-		CF2149_BITFIELD(uint8_t alt : 1,
-		CF2149_BITFIELD(uint8_t hold: 1,
-		;)))))
-		CF2149_BITFIELD(uint8_t : 4,
-		CF2149_BITFIELD(uint8_t ctrl : 4,
-		;))
+		struct {
+			CF2149_BITFIELD(uint8_t : 4,
+			CF2149_BITFIELD(uint8_t cont : 1,
+			CF2149_BITFIELD(uint8_t att : 1,
+			CF2149_BITFIELD(uint8_t alt : 1,
+			CF2149_BITFIELD(uint8_t hold: 1,
+			;)))))
+		};
+		struct {
+			CF2149_BITFIELD(uint8_t : 4,
+			CF2149_BITFIELD(uint8_t ctrl : 4,
+			;))
+		};
 	};
 };
 
